@@ -91,7 +91,7 @@ def head(title, desc, path, jsonld, og="/img/og-image.png", og_alt="Logo du Sans
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{escape(og_alt)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2B1810">
+  <meta name="theme-color" content="#F4ECDC">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -99,7 +99,7 @@ def head(title, desc, path, jsonld, og="/img/og-image.png", og_alt="Logo du Sans
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="/fonts/ZingRust-Base.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=creme2">
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -124,8 +124,8 @@ def ticker():
 
 def header(is_home):
     img = """<picture>
-          <source srcset="/img/logo-sgf.webp" type="image/webp">
-          <img src="/img/logo-sgf.png" width="1400" height="495" alt="Sans Gluten Festival">
+          <source srcset="/img/logo-sgf-cacao.webp" type="image/webp">
+          <img src="/img/logo-sgf-cacao.png" width="1400" height="495" alt="Sans Gluten Festival">
         </picture>"""
     if is_home:
         inner = f'<h1 class="logo">{img}</h1>'
@@ -145,7 +145,7 @@ def form(city_slug, city_name, suffix=""):
             <label class="sr" for="{fid}">Votre email pour être prévenu de la date à {city_name}</label>
             <input type="email" id="{fid}" name="email" placeholder="Votre email" autocomplete="email" required>
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit">OK</button>
+            <button type="submit">Je m’inscris</button>
           </form>"""
 
 
@@ -154,7 +154,7 @@ SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0
 
 def share(slug, name):
     url = f"{SITE}/{slug}/"
-    text = f"Le Sans Gluten Festival arrive à {name} 🌾 Le rendez-vous sans gluten de votre ville : {url}"
+    text = f"Un petit festival sans gluten à {name}, ça vous dit ? Plus on est nombreux à s’inscrire, plus on a de chances de l’avoir : {url}"
     from urllib.parse import quote
     return (f'<a class="share" href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" '
             f'data-url="{url}" data-text="{escape(text)}">{SHARE_ICON}Prévenir un ami</a>')
@@ -170,7 +170,7 @@ def footer():
     <div class="wrap wide">
       <div class="foot-top">
         <div class="foot-brand">
-          <img src="/img/logo-sgf.png" width="1400" height="495" alt="Sans Gluten Festival" loading="lazy">
+          <img src="/img/logo-sgf-cacao.png" width="1400" height="495" alt="Sans Gluten Festival" loading="lazy">
           <p>Le rendez-vous sans gluten de votre ville. Food trucks, bar, et tout le monde à la même table.</p>
         </div>
         <nav class="foot-col" aria-label="Les villes">
@@ -193,7 +193,7 @@ def footer():
       </div>
     </div>
   </footer>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=2" defer></script>
 </body>
 </html>
 """
@@ -201,7 +201,7 @@ def footer():
 
 ORG = {
     "@type": "Organization", "@id": SITE + "/#org", "name": "Sans Gluten Festival", "url": SITE + "/",
-    "logo": SITE + "/img/logo-sgf.png", "email": EMAIL, "sameAs": [INSTAGRAM],
+    "logo": SITE + "/img/logo-sgf-cacao.png", "email": EMAIL, "sameAs": [INSTAGRAM],
     "description": "Des petits rendez-vous sans gluten dans les grandes villes : food trucks, bar et ambiance conviviale.",
 }
 
@@ -234,7 +234,7 @@ def home():
             <label class="sr" for="propose-email">Votre email</label>
             <input type="email" id="propose-email" name="email" placeholder="Votre email" autocomplete="email" required>
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit">OK</button>
+            <button type="submit">Je propose</button>
           </form>
         </div>
       </div>
@@ -256,7 +256,7 @@ def home():
 def city_page(c):
     slug, name, region, bg, ink, text = c
     title = f"Sans Gluten Festival {name} · Le rendez-vous sans gluten"
-    desc = (f"Le Sans Gluten Festival arrive à {name} : food trucks, bar et ambiance conviviale, "
+    desc = (f"Un petit festival sans gluten à {name} : food trucks, bar et ambiance conviviale, "
             f"tout sans gluten. Inscrivez-vous pour connaître la date en premier.")
     path = f"/{slug}/"
     ld = {"@context": "https://schema.org", "@graph": [ORG, {

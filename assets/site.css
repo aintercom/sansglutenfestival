@@ -18,7 +18,6 @@
   --lavande: #C3A6F4;
   --prune: #3A1D5C;
   --muted: #6E5A4C;
-  --foot-soft: #CDBFA9;
   --display: "Zing Rust", "Arial Narrow", Impact, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -52,7 +51,7 @@ a { color: inherit; }
 @media (max-width: 600px) { .tk-item { font-size: 18px; } .tk-grain { margin: 0 14px; } }
 
 /* ---------- En-tête ---------- */
-.site-header { background: var(--cacao); }
+.site-header { background: var(--creme); }
 .site-header .wrap { display: flex; justify-content: center; padding-top: clamp(22px, 4vw, 34px); padding-bottom: clamp(22px, 4vw, 34px); }
 .logo { display: block; width: 300px; max-width: 62%; margin: 0; }
 .logo a, .logo img { display: block; width: 100%; height: auto; }
@@ -71,23 +70,23 @@ a { color: inherit; }
 .city-name a { text-decoration: none; }
 .city-name a:hover .city-more { text-decoration: underline; }
 .city-region { display: block; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .04em; opacity: .85; margin-top: 8px; }
-.city-more { font-weight: 700; }
+.city-more { font-weight: 700; white-space: nowrap; }
 .pill { grid-area: pill; justify-self: end; align-self: end; border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 16px; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
 .notify { grid-area: form; align-self: start; display: flex; flex-wrap: wrap; gap: 8px; width: 320px; position: relative; }
 .notify input {
-  flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--band-ink);
-  background: color-mix(in srgb, var(--band-ink) 12%, transparent);
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--band-ink);
+  background: var(--field, rgba(0, 0, 0, .14));
   border: 1.5px solid color-mix(in srgb, var(--band-ink) 45%, transparent);
   border-radius: 999px; padding: 10px 16px;
 }
-.notify input::placeholder { color: var(--band-ink); opacity: .7; }
+.notify input::placeholder { color: var(--band-ink); opacity: 1; }
 .notify input:focus { outline: none; border-color: var(--band-ink); }
 .notify button { font: inherit; font-size: 15px; font-weight: 600; color: var(--band-bg); background: var(--band-ink); border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
 .notify button:hover { opacity: .9; }
 .notify button:disabled { opacity: .6; cursor: wait; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .notify-err { flex-basis: 100%; font-size: 13px; font-weight: 600; margin-top: 4px; }
-.notify-done { grid-area: form; justify-self: end; font-size: 15px; font-weight: 500; margin: 0; }
+.notify-done { grid-area: form; justify-self: end; max-width: 320px; font-size: 15px; font-weight: 500; margin: 0; }
 .v-montpellier { --band-bg: var(--tomate); --band-ink: var(--creme); }
 .v-paris { --band-bg: var(--basilic); --band-ink: var(--creme); }
 .v-lyon { --band-bg: var(--moutarde); --band-ink: var(--cacao); }
@@ -97,11 +96,13 @@ a { color: inherit; }
 .v-lille { --band-bg: var(--lavande); --band-ink: var(--prune); }
 .v-nantes { --band-bg: var(--abricot); --band-ink: var(--cacao); }
 .v-strasbourg { --band-bg: var(--prune); --band-ink: var(--abricot); }
+.v-lyon, .v-marseille, .v-toulouse, .v-lille, .v-nantes, .v-geneve, .v-propose { --field: rgba(255, 255, 255, .3); }
 .v-propose { --band-bg: #FFF8EC; --band-ink: var(--cacao); border-bottom: 2px dashed var(--cacao); }
 .v-propose .city-name { font-size: clamp(40px, 7vw, 64px); }
 .v-propose .city-region { max-width: 30ch; line-height: 1.4; }
 .notify.propose { width: 440px; }
 .share { grid-area: share; justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: none; opacity: .9; }
+.share-big { background: var(--band-ink); color: var(--band-bg); border-radius: 999px; padding: 12px 22px; font-size: 16px; opacity: 1; }
 .share:hover { opacity: 1; text-decoration: underline; }
 .share svg { width: 16px; height: 16px; }
 .hero-city .share { justify-self: start; margin-top: 4px; }
@@ -158,19 +159,19 @@ a { color: inherit; }
 .crumb a:hover { text-decoration: underline; }
 
 /* ---------- Pied de page ---------- */
-.site-footer { background: var(--cacao); color: var(--creme); margin-top: 0; }
+.site-footer { background: var(--creme); color: var(--cacao); margin-top: 0; border-top: 2px solid var(--cacao); }
 .site-footer .wrap { padding-top: 56px; padding-bottom: 28px; }
 .foot-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; }
 .foot-brand img { width: 200px; height: auto; display: block; }
-.foot-brand p { margin: 16px 0 0; color: var(--foot-soft); font-size: 15px; max-width: 30ch; }
-.foot-col h2 { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--moutarde); margin: 0 0 14px; }
+.foot-brand p { margin: 16px 0 0; color: var(--muted); font-size: 15px; max-width: 30ch; }
+.foot-col h2 { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--cacao); margin: 0 0 14px; }
 .foot-cities { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
 .foot-cities a, .foot-links a { text-decoration: none; display: inline-flex; align-items: center; gap: 9px; font-size: 15px; }
 .foot-cities a:hover, .foot-links a:hover { text-decoration: underline; }
 .foot-cities svg { width: 16px; height: 10px; flex-shrink: 0; }
 .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .foot-links svg { width: 18px; height: 18px; flex-shrink: 0; }
-.foot-bottom { margin-top: 48px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--creme) 18%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--foot-soft); }
+.foot-bottom { margin-top: 48px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--cacao) 25%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--muted); }
 .foot-bottom p { margin: 0; }
 .foot-grains { display: flex; gap: 6px; align-items: center; }
 .foot-grains svg { width: 18px; height: 10px; }

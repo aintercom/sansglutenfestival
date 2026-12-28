@@ -7,6 +7,7 @@ document.querySelectorAll(".notify").forEach(function (form) {
     var city = form.dataset.city || (form.ville && form.ville.value.trim());
     var btn = form.querySelector("button");
     if (form.botcheck && form.botcheck.checked) return;
+    var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = "…";
     fetch("https://api.web3forms.com/submit", {
@@ -27,11 +28,16 @@ document.querySelectorAll(".notify").forEach(function (form) {
       done.setAttribute("role", "status");
       done.textContent = propose
         ? "Merci ! On note " + city + ", et on vous écrit si on y va."
-        : "Merci ! On vous prévient dès que la date de " + city + " est annoncée.";
+        : "C’est noté ! On vous écrit dès qu’il y a une date à " + city + ". Vous connaissez forcément quelqu’un qui lit les étiquettes :";
+      var share = form.parentNode.querySelector(".share");
+      if (share && !propose) {
+        share.classList.add("share-big");
+        share.lastChild.textContent = "Envoyer à un ami";
+      }
       form.replaceWith(done);
     }).catch(function () {
       btn.disabled = false;
-      btn.textContent = "OK";
+      btn.textContent = label;
       var err = form.querySelector(".notify-err") || document.createElement("span");
       err.className = "notify-err";
       err.setAttribute("role", "alert");
