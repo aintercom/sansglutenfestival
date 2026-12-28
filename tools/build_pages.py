@@ -99,7 +99,7 @@ def head(title, desc, path, jsonld, og="/img/og-image.png", og_alt="Logo du Sans
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="/fonts/ZingRust-Base.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=creme3">
+  <link rel="stylesheet" href="/assets/site.css?v=creme4">
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -182,7 +182,7 @@ def footer():
           <ul class="foot-links">
             <li><a href="{INSTAGRAM}" rel="noopener" target="_blank">{insta}@sansglutenfestival</a></li>
             <li><a href="mailto:{EMAIL}">{mail}{EMAIL}</a></li>
-            <li><a href="mailto:{EMAIL}?subject=Devenir%20exposant%20%E2%80%94%20Sans%20Gluten%20Festival">{truck}Devenir exposant</a></li>
+            <li><a href="mailto:{EMAIL}?subject=Devenir%20exposant%20%3A%20Sans%20Gluten%20Festival">{truck}Devenir exposant</a></li>
           </ul>
         </div>
       </div>
@@ -193,7 +193,7 @@ def footer():
       </div>
     </div>
   </footer>
-  <script src="/assets/site.js?v=4" defer></script>
+  <script src="/assets/site.js?v=5" defer></script>
 </body>
 </html>
 """
@@ -248,6 +248,7 @@ def home():
       <h2 id="concept">Ni salon, ni gros festival</h2>
       <p class="lede">Le Sans Gluten Festival, ce sont des petits rendez-vous sans gluten dans les grandes villes de France et à Genève. Quelques food trucks, un bar, des tables\u00a0: tout ce qui est servi est sans gluten. On vient en famille ou entre amis, cœliaque ou pas, pour manger une pizza, un burger ou un croissant sans poser de questions.</p>
       <ul class="sans">{sans}</ul>
+      <p class="vers-bingo"><a href="/bingo/">« Un petit peu, ça passe\u00a0? » Faites le bingo du sans gluten</a></p>
     </section>
   </main>
 """ + footer()
@@ -294,6 +295,44 @@ def city_page(c):
   </main>
 """ + footer()
     return body
+
+
+BINGO = ["Un petit peu, ça passe ?", "C’est une mode, non ?", "Il reste la salade.",
+         "Mais vous mangez quoi, alors ?", "Le pain, on peut l’enlever.", "Moi, je ne pourrais pas.",
+         "Il y a du gluten dans le riz ?", "On vous a pris une compote.", "Ah mince, j’ai oublié."]
+
+
+def bingo_page():
+    from urllib.parse import quote
+    title = "Bingo du sans gluten : on vous l’a déjà dit ?"
+    desc = "Neuf phrases que l’on entend quand on mange sans gluten. Cochez les vôtres, respirez, envoyez votre score."
+    url = f"{SITE}/bingo/?de=ami"
+    text = f"Bingo du sans gluten : combien sur 9 ? {url}"
+    ld = {"@context": "https://schema.org", "@graph": [ORG]}
+    cases = "".join(f'<li><button type="button" class="case v-{CITIES[i][0]}" aria-pressed="false">«\u00a0{fr(t)}\u00a0»</button></li>' for i, t in enumerate(BINGO))
+    villes = "".join(f'<option value="{c[1]}">' for c in CITIES)
+    return head(f"{title} · Sans Gluten Festival", desc, "/bingo/", ld, og="/img/og/bingo.png", og_alt=title) + ticker() + header(False) + f"""  <main>
+    <section class="wrap bingo">
+      <h1>Sans gluten\u00a0: on vous l’a déjà dit\u00a0?</h1>
+      <p class="sub">Cochez. Respirez.</p>
+      <ul class="grille">{cases}</ul>
+      <div class="score">
+        <p class="res" role="status"><b><span class="n">0</span>/9</b> <span class="mot">Cochez ce que vous avez déjà entendu.</span></p>
+        <a class="share share-big" href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" data-url="{url}" data-text="{escape(text)}">{SHARE_ICON}Envoyer mon score</a>
+        <p class="lead">On veut faire un petit festival sans gluten où personne ne vous dira ça. Quelle ville en premier\u00a0?</p>
+        <form class="notify">
+          <label class="sr" for="bingo-ville">Votre ville</label>
+          <input type="text" id="bingo-ville" name="ville" list="villes" placeholder="Votre ville" autocomplete="address-level2" required>
+          <datalist id="villes">{villes}</datalist>
+          <label class="sr" for="bingo-email">Votre email</label>
+          <input type="email" id="bingo-email" name="email" placeholder="Votre email" autocomplete="email" required>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Je m’inscris</button>
+        </form>
+      </div>
+    </section>
+  </main>
+""" + footer()
 
 
 def page_404():
@@ -351,7 +390,7 @@ def legal_page(slug, title, desc, sections):
 
 
 def sitemap():
-    urls = ["/"] + [f"/{c[0]}/" for c in CITIES]
+    urls = ["/", "/bingo/"] + [f"/{c[0]}/" for c in CITIES]
     items = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</urlset>\n'
 
@@ -369,7 +408,8 @@ if __name__ == "__main__":
         write(f"{c[0]}/index.html", city_page(c))
     for slug, title, desc, sections in LEGAL:
         write(f"{slug}/index.html", legal_page(slug, title, desc, sections))
+    write("bingo/index.html", bingo_page())
     write("404.html", page_404())
     write("sitemap.xml", sitemap())
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print("ok :", 1 + len(CITIES), "pages + 2 pages légales + 404 + sitemap + robots")
+    print("ok :", 1 + len(CITIES), "pages + bingo + 2 pages légales + 404 + sitemap + robots")

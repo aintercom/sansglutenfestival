@@ -72,3 +72,24 @@ document.querySelectorAll(".share").forEach(function (a) {
     navigator.share({ title: "Sans Gluten Festival", text: a.dataset.text.replace(a.dataset.url, "").trim(), url: a.dataset.url }).catch(function () {});
   });
 });
+
+// Bingo : tout se passe sur l'appareil, aucune réponse n'est envoyée ni gardée.
+(function () {
+  var cases = document.querySelectorAll(".case");
+  if (!cases.length) return;
+  var share = document.querySelector(".score .share");
+  cases.forEach(function (c) {
+    c.addEventListener("click", function () {
+      c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true");
+      var n = document.querySelectorAll('.case[aria-pressed="true"]').length;
+      document.querySelector(".score .n").textContent = n;
+      document.querySelector(".score .mot").textContent = !n ? "Cochez ce que vous avez déjà entendu."
+        : n < 4 ? "Gardez vos amis. Ils sont rares."
+        : n < 7 ? "Vous connaissez la salade par son prénom."
+        : n < 9 ? "Bingo\u00a0! Vous avez gagné une compote. Non, même pas."
+        : "9 sur 9. Carton plein. Sans gluten, le carton.";
+      share.dataset.text = "J’ai fait " + n + "/9 au bingo du sans gluten. Et vous, vous en avez dit combien\u00a0? " + share.dataset.url;
+      share.href = "https://wa.me/?text=" + encodeURIComponent(share.dataset.text);
+    });
+  });
+})();
