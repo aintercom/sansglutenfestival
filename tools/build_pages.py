@@ -99,7 +99,7 @@ def head(title, desc, path, jsonld, og="/img/og-image.png", og_alt="Logo du Sans
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="/fonts/ZingRust-Base.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=creme2">
+  <link rel="stylesheet" href="/assets/site.css?v=creme3">
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -154,7 +154,7 @@ SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0
 
 def share(slug, name):
     url = f"{SITE}/{slug}/"
-    text = f"Un petit festival sans gluten à {name}, ça vous dit ? Plus on est nombreux à s’inscrire, plus on a de chances de l’avoir : {url}"
+    text = f"Un petit festival sans gluten à {name}, ça vous dit ? À 1\u00a0000 inscrits, ils le lancent : {url}"
     from urllib.parse import quote
     return (f'<a class="share" href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" '
             f'data-url="{url}" data-text="{escape(text)}">{SHARE_ICON}Prévenir un ami</a>')
@@ -193,7 +193,7 @@ def footer():
       </div>
     </div>
   </footer>
-  <script src="/assets/site.js?v=2" defer></script>
+  <script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -218,7 +218,7 @@ def home():
         bands += f"""      <div class="city v-{slug}">
         <div class="wrap">
           <h2 class="city-name"><a href="/{slug}/">{name}<span class="city-region">{region} · <span class="city-more">Voir la page</span></span></a></h2>
-          <span class="pill">À venir</span>
+          <span class="pill">On y va\u00a0?</span>
           {form(slug, name)}
           {share(slug, name)}
         </div>
@@ -241,6 +241,7 @@ def home():
 """
     sans = "".join(f'<li><b>{grain(GRAINS[i * 3])}{t}</b><span>{fr(d)}</span></li>' for i, (t, d) in enumerate(SANS))
     body = head(title, desc, "/", ld) + ticker() + header(True) + f"""  <main>
+    <p class="goal"><b>À 1\u00a0000 inscrits dans une ville, on lance.</b> <span>Choisissez votre ville, laissez votre email\u00a0: vous aurez la date en premier.</span></p>
     <section class="cities" aria-label="Les villes du Sans Gluten Festival">
 {bands}    </section>
     <section class="wrap about" aria-labelledby="concept">
@@ -273,9 +274,9 @@ def city_page(c):
         <p class="crumb"><a href="/">Accueil</a> › {name}</p>
         <h1><small>Sans Gluten Festival</small><span class="name">{name}</span></h1>
         <p class="intro">{fr(text)}</p>
-        <span class="pill">À venir · {region}</span>
+        <span class="pill">On y va\u00a0? · {region}</span>
         <div class="signup">
-          <p>Soyez prévenu de la date en premier\u00a0:</p>
+          <p class="lead">À 1\u00a0000 inscrits à {name}, on lance. Soyez prévenu de la date en premier\u00a0:</p>
           {form(slug, name, "-page")}
           {share(slug, name)}
         </div>

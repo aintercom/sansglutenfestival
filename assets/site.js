@@ -28,12 +28,14 @@ document.querySelectorAll(".notify").forEach(function (form) {
       done.setAttribute("role", "status");
       done.textContent = propose
         ? "Merci ! On note " + city + ", et on vous écrit si on y va."
-        : "C’est noté ! On vous écrit dès qu’il y a une date à " + city + ". Vous connaissez forcément quelqu’un qui lit les étiquettes :";
+        : "C’est noté ! On vous écrit dès qu’il y a une date à " + city + ". Pour y arriver plus vite, envoyez la page à quelqu’un qui lit les étiquettes.";
       var share = form.parentNode.querySelector(".share");
       if (share && !propose) {
         share.classList.add("share-big");
         share.lastChild.textContent = "Envoyer à un ami";
       }
+      var lead = form.parentNode.querySelector(".lead");
+      if (lead) lead.remove();
       form.replaceWith(done);
     }).catch(function () {
       btn.disabled = false;
