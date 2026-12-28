@@ -153,7 +153,7 @@ SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0
 
 
 def share(slug, name):
-    url = f"{SITE}/{slug}/"
+    url = f"{SITE}/{slug}/?de=ami"
     text = f"Un petit festival sans gluten à {name}, ça vous dit ? À 1\u00a0000 inscrits, ils le lancent : {url}"
     from urllib.parse import quote
     return (f'<a class="share" href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" '
@@ -193,7 +193,7 @@ def footer():
       </div>
     </div>
   </footer>
-  <script src="/assets/site.js?v=3" defer></script>
+  <script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>
 """
@@ -273,13 +273,13 @@ def city_page(c):
       <div class="wrap">
         <p class="crumb"><a href="/">Accueil</a> › {name}</p>
         <h1><small>Sans Gluten Festival</small><span class="name">{name}</span></h1>
-        <p class="intro">{fr(text)}</p>
-        <span class="pill">On y va\u00a0? · {region}</span>
         <div class="signup">
           <p class="lead">À 1\u00a0000 inscrits à {name}, on lance. Soyez prévenu de la date en premier\u00a0:</p>
           {form(slug, name, "-page")}
           {share(slug, name)}
         </div>
+        <p class="intro">{fr(text)}</p>
+        <span class="pill">On y va\u00a0? · {region}</span>
       </div>
     </section>
     <section class="wrap expect" aria-labelledby="attendre">
@@ -323,7 +323,7 @@ LEGAL = [
     ("confidentialite", "Confidentialité", "Ce que devient votre email quand vous vous inscrivez pour une ville.", [
         ("En bref", "<p>Vous nous laissez votre email et votre ville. On s’en sert pour savoir où vous nous attendez et vous prévenir de la date, et pour rien d’autre. On ne vend et on ne prête votre adresse à personne.</p>"),
         ("Qui est responsable", f"<p>{RESPONSABLE}. Pour nous écrire : {MAILTO}</p>"),
-        ("Ce qu’on garde", "<p>Votre email, la ville choisie ou proposée, la page du site et la date de l’inscription. L’email et la ville sont nécessaires : sans eux, on ne peut pas vous prévenir. Si vous nous écrivez, on garde votre message pour y répondre.</p>"),
+        ("Ce qu’on garde", "<p>Votre email, la ville choisie ou proposée, la page du site, la date de l’inscription et par où vous êtes arrivé (Instagram, Google, un ami). L’email et la ville sont nécessaires : sans eux, on ne peut pas vous prévenir. Si vous nous écrivez, on garde votre message pour y répondre.</p>"),
         ("Pourquoi on a le droit", "<p>Parce que vous l’avez demandé en vous inscrivant : c’est votre consentement. Vous pouvez le retirer quand vous voulez.</p>"),
         ("Combien de temps", "<p>Jusqu’à ce que vous nous demandiez de l’effacer, et au plus tard 3 ans après votre inscription.</p>"),
         ("Qui voit votre email", f"<p>L’équipe du Sans Gluten Festival, Web3Forms, qui nous transmet votre inscription, et Infomaniak, qui héberge notre boîte mail.</p>"),

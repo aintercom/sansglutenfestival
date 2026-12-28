@@ -1,5 +1,19 @@
 // Inscriptions par ville : Web3Forms envoie chaque inscription à contact@ (clé publique, faite pour être dans le code).
 var W3F_KEY = "a4f6ae0e-dc1d-4ea9-b04a-1de9e9daf871";
+// D’où vient la visite : envoyé seulement avec une inscription, rien n’est gardé sur l’appareil.
+var ORIGINE = (function () {
+  var q = new URLSearchParams(location.search);
+  var s = ((q.get("de") || q.get("utm_source") || "") + " " + document.referrer).toLowerCase();
+  if (/^ami\b/.test(s)) return "ami";
+  if (/^(ig|instagram)\b|instagram\.com/.test(s)) return "instagram";
+  if (/^recherche\b|google\.|bing\.|duckduckgo|ecosia|qwant/.test(s)) return "recherche";
+  if (/^(fb|facebook)\b|facebook\.com/.test(s)) return "facebook";
+  if (/^autre\b/.test(s) || (document.referrer && document.referrer.indexOf(location.origin) !== 0)) return "autre";
+  return "direct";
+})();
+if (ORIGINE !== "direct") document.querySelectorAll('.city-name a, .chips a, .foot-cities a, .crumb a').forEach(function (a) {
+  if (a.pathname) a.search = "?de=" + ORIGINE;
+});
 document.querySelectorAll(".notify").forEach(function (form) {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -19,6 +33,7 @@ document.querySelectorAll(".notify").forEach(function (form) {
         from_name: "Site Sans Gluten Festival",
         ville: city,
         page: location.pathname,
+        origine: ORIGINE,
         email: form.email.value.trim()
       })
     }).then(function (r) { return r.json(); }).then(function (res) {
