@@ -99,7 +99,7 @@ def head(title, desc, path, jsonld, og="/img/og-image.png", og_alt="Logo du Sans
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="/fonts/ZingRust-Base.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=creme4">
+  <link rel="stylesheet" href="/assets/site.css?v=creme5">
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -182,12 +182,12 @@ def footer():
           <ul class="foot-links">
             <li><a href="{INSTAGRAM}" rel="noopener" target="_blank">{insta}@sansglutenfestival</a></li>
             <li><a href="mailto:{EMAIL}">{mail}{EMAIL}</a></li>
-            <li><a href="mailto:{EMAIL}?subject=Devenir%20exposant%20%3A%20Sans%20Gluten%20Festival">{truck}Devenir exposant</a></li>
+            <li><a href="/participer/">{truck}Exposants et partenaires</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <p>© {date.today().year} Sans Gluten Festival · Votre email sert uniquement à vous prévenir de la date dans votre ville.</p>
+        <p>© {date.today().year} Sans Gluten Festival · Inscription\u00a0: votre email sert uniquement à vous prévenir de la date dans votre ville.</p>
         <p class="foot-legal"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
         <div class="foot-grains" aria-hidden="true">{grains}</div>
       </div>
@@ -197,6 +197,28 @@ def footer():
 </body>
 </html>
 """
+
+
+BOXES = [
+    ("lyon", "Vous cuisinez sans gluten ?", "Food truck, boulangerie, traiteur, petite marque : on cherche celles et ceux qui feront à manger.",
+     "Dites-nous ce que vous vendez, d’où vous venez, et si tout est sans gluten chez vous.", "Devenir exposant",
+     ["Notre nom :", "Notre ville :", "Ce que nous vendons :", "Tout est sans gluten, ou une partie :", "Blé, orge ou seigle dans le même atelier ou camion (oui ou non) :", "Si oui, comment nous évitons les mélanges :", "Nous avons déjà tenu un stand (oui ou non) :", "Site ou Instagram :"]),
+    ("lille", "Vous voulez participer autrement ?", "Association, marque, média, lieu : un coup de main, une idée, un bel endroit ?",
+     "Dites-nous qui vous êtes, votre ville, et ce que vous aimeriez faire avec nous.", "Devenir partenaire",
+     ["Notre nom :", "Notre ville :", "Ce que nous aimerions faire avec vous :", "Site ou Instagram :"]),
+]
+
+
+def boxes(level="h3"):
+    """Deux boîtes, exposant et partenaire : un mail prérempli, aucun formulaire."""
+    from urllib.parse import quote
+    out = ""
+    for slug, t, d, ask, cta, lines in BOXES:
+        text = quote("Bonjour,\r\n\r\n" + "\r\n".join(lines) + "\r\n")
+        out += (f'<li class="box v-{slug}"><{level}>{fr(t)}</{level}><p>{fr(d)}</p><p>{ask}</p>'
+                f'<a class="box-btn" href="mailto:{EMAIL}?subject={quote(cta)}&amp;body={text}">{cta}</a></li>')
+    return (f'<ul class="boxes">{out}</ul>\n      <p class="boxes-note">Pas encore de date ni de lieu. On garde votre message et on revient vers vous si un rendez-vous peut vous correspondre. '
+            f'Le bouton n’ouvre rien\u00a0? Écrivez à <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
 
 
 ORG = {
@@ -249,6 +271,10 @@ def home():
       <p class="lede">Le Sans Gluten Festival, ce sont des petits rendez-vous sans gluten dans les grandes villes de France et à Genève. Quelques food trucks, un bar, des tables\u00a0: tout ce qui est servi est sans gluten. On vient en famille ou entre amis, cœliaque ou pas, pour manger une pizza, un burger ou un croissant sans poser de questions.</p>
       <ul class="sans">{sans}</ul>
       <p class="vers-bingo"><a href="/bingo/">« Un petit peu, ça passe\u00a0? » Faites le bingo du sans gluten</a></p>
+    </section>
+    <section class="wrap about participer" aria-labelledby="participer">
+      <h2 id="participer">On le fait ensemble\u00a0?</h2>
+      {boxes()}
     </section>
   </main>
 """ + footer()
@@ -335,6 +361,21 @@ def bingo_page():
 """ + footer()
 
 
+def participer_page():
+    title = "Devenir exposant ou partenaire"
+    desc = "Food truck, boulangerie, traiteur, marque, association : participez aux petits rendez-vous du Sans Gluten Festival, en ville."
+    ld = {"@context": "https://schema.org", "@graph": [ORG]}
+    return head(f"{title} · Sans Gluten Festival", desc, "/participer/", ld) + ticker() + header(False) + f"""  <main>
+    <section class="wrap about participer">
+      <p class="crumb"><a href="/">Accueil</a> › Exposants et partenaires</p>
+      <h1>On le fait ensemble\u00a0?</h1>
+      <p class="lede">On prépare des petits rendez-vous sans gluten, en ville\u00a0: des stands, un bar, des tables, entrée libre. Tout ce qui sera servi sera sans gluten.</p>
+      {boxes("h2")}
+    </section>
+  </main>
+""" + footer()
+
+
 def page_404():
     ld = {"@context": "https://schema.org", "@graph": [ORG]}
     chips = "".join(f'<li><a href="/{o[0]}/">{city_grain(o[0])}{o[1]}</a></li>' for o in CITIES)
@@ -362,9 +403,9 @@ LEGAL = [
     ("confidentialite", "Confidentialité", "Ce que devient votre email quand vous vous inscrivez pour une ville.", [
         ("En bref", "<p>Vous nous laissez votre email et votre ville. On s’en sert pour savoir où vous nous attendez et vous prévenir de la date, et pour rien d’autre. On ne vend et on ne prête votre adresse à personne.</p>"),
         ("Qui est responsable", f"<p>{RESPONSABLE}. Pour nous écrire : {MAILTO}</p>"),
-        ("Ce qu’on garde", "<p>Votre email, la ville choisie ou proposée, la page du site, la date de l’inscription et par où vous êtes arrivé (Instagram, Google, un ami). L’email et la ville sont nécessaires : sans eux, on ne peut pas vous prévenir. Si vous nous écrivez, on garde votre message pour y répondre.</p>"),
-        ("Pourquoi on a le droit", "<p>Parce que vous l’avez demandé en vous inscrivant : c’est votre consentement. Vous pouvez le retirer quand vous voulez.</p>"),
-        ("Combien de temps", "<p>Jusqu’à ce que vous nous demandiez de l’effacer, et au plus tard 3 ans après votre inscription.</p>"),
+        ("Ce qu’on garde", "<p>Votre email, la ville choisie ou proposée, la page du site, la date de l’inscription et par où vous êtes arrivé (Instagram, Google, un ami). L’email et la ville sont nécessaires : sans eux, on ne peut pas vous prévenir. Si vous nous écrivez pour exposer ou devenir partenaire, on garde votre message pour vous répondre et préparer les rendez-vous.</p>"),
+        ("Pourquoi on a le droit", "<p>Parce que vous l’avez demandé en vous inscrivant : c’est votre consentement. Vous pouvez le retirer quand vous voulez. Pour les exposants et partenaires : parce que vous nous avez écrit pour participer.</p>"),
+        ("Combien de temps", "<p>Jusqu’à ce que vous nous demandiez de l’effacer, et au plus tard 3 ans après votre inscription, ou après votre dernier message si vous êtes exposant ou partenaire.</p>"),
         ("Qui voit votre email", f"<p>L’équipe du Sans Gluten Festival, Web3Forms, qui nous transmet votre inscription, et Infomaniak, qui héberge notre boîte mail.</p>"),
         ("Vos droits", f"<p>Vous pouvez demander à voir, corriger, récupérer ou effacer vos données, en limiter l’usage, ou retirer votre accord. Un mail à {MAILTO} suffit.</p>"),
         ("Cookies", "<p>Ce site ne dépose aucun cookie de suivi et ne mesure pas votre visite.</p>"),
@@ -390,7 +431,7 @@ def legal_page(slug, title, desc, sections):
 
 
 def sitemap():
-    urls = ["/", "/bingo/"] + [f"/{c[0]}/" for c in CITIES]
+    urls = ["/", "/bingo/", "/participer/"] + [f"/{c[0]}/" for c in CITIES]
     items = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</urlset>\n'
 
@@ -409,7 +450,8 @@ if __name__ == "__main__":
     for slug, title, desc, sections in LEGAL:
         write(f"{slug}/index.html", legal_page(slug, title, desc, sections))
     write("bingo/index.html", bingo_page())
+    write("participer/index.html", participer_page())
     write("404.html", page_404())
     write("sitemap.xml", sitemap())
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print("ok :", 1 + len(CITIES), "pages + bingo + 2 pages légales + 404 + sitemap + robots")
+    print("ok :", 1 + len(CITIES), "pages + bingo + participer + 2 pages légales + 404 + sitemap + robots")

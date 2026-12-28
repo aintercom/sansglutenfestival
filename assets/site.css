@@ -220,3 +220,15 @@ a { color: inherit; }
 .case.v-montpellier { --band-ink: #FFF; }
 .case.v-toulouse { --band-ink: var(--cacao); }
 .case.v-bordeaux { --band-ink: var(--creme); }
+
+/* ---------- Exposants et partenaires ---------- */
+.participer { padding-top: 24px; }
+.participer h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 8vw, 72px); line-height: .98; text-transform: uppercase; margin: 14px 0 12px; }
+.boxes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.box { background: var(--band-bg); color: var(--band-ink); border-radius: 22px; padding: 26px 24px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.box h2, .box h3 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 40px); line-height: 1; text-transform: uppercase; margin: 0; text-wrap: balance; }
+.box p { margin: 0; font-size: 17px; line-height: 1.45; }
+.box-btn { margin-top: auto; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--band-ink); color: var(--band-bg); font-weight: 700; text-decoration: none; }
+.box-btn:hover { text-decoration: underline; }
+.boxes-note { margin: 16px 0 0; font-size: 15px; color: var(--muted); max-width: 62ch; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .boxes { grid-template-columns: 1fr; } .box-btn { margin-top: 6px; } }
