@@ -154,7 +154,7 @@ SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0
 
 def share(slug, name):
     url = f"{SITE}/{slug}/?de=ami"
-    text = f"Un petit festival sans gluten à {name}, ça vous dit ? À 1\u00a0000 inscrits, ils le lancent : {url}"
+    text = f"Un petit festival sans gluten à {name}, ça vous dit ? Plus on est nombreux à s’inscrire, plus on a de chances de l’avoir : {url}"
     from urllib.parse import quote
     return (f'<a class="share" href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" '
             f'data-url="{url}" data-text="{escape(text)}">{SHARE_ICON}Prévenir un ami</a>')
@@ -241,7 +241,7 @@ def home():
 """
     sans = "".join(f'<li><b>{grain(GRAINS[i * 3])}{t}</b><span>{fr(d)}</span></li>' for i, (t, d) in enumerate(SANS))
     body = head(title, desc, "/", ld) + ticker() + header(True) + f"""  <main>
-    <p class="goal"><b>À 1\u00a0000 inscrits dans une ville, on lance.</b> <span>Choisissez votre ville, laissez votre email\u00a0: vous aurez la date en premier.</span></p>
+    <p class="goal"><b>Quelle ville en premier\u00a0?</b> <span>Choisissez votre ville, laissez votre email\u00a0: vous aurez la date en premier.</span></p>
     <section class="cities" aria-label="Les villes du Sans Gluten Festival">
 {bands}    </section>
     <section class="wrap about" aria-labelledby="concept">
@@ -274,7 +274,7 @@ def city_page(c):
         <p class="crumb"><a href="/">Accueil</a> › {name}</p>
         <h1><small>Sans Gluten Festival</small><span class="name">{name}</span></h1>
         <div class="signup">
-          <p class="lead">À 1\u00a0000 inscrits à {name}, on lance. Soyez prévenu de la date en premier\u00a0:</p>
+          <p class="lead">Vous le voulez à {name}\u00a0? Soyez prévenu de la date en premier\u00a0:</p>
           {form(slug, name, "-page")}
           {share(slug, name)}
         </div>
