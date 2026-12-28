@@ -186,3 +186,10 @@ a { color: inherit; }
 .city-name a { display: inline-block; transition: transform .25s ease; }
 .city-name a:hover { transform: translateX(8px); }
 @media (prefers-reduced-motion: reduce) { .city-name a { transition: none; } .city-name a:hover { transform: none; } }
+
+/* ---------- Mentions légales et confidentialité ---------- */
+.foot-legal a { display: inline-block; padding: 4px 0; }
+.legal { padding-top: 40px; padding-bottom: 72px; }
+.legal h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 9vw, 80px); line-height: .95; text-transform: uppercase; margin: 0 0 12px; }
+.legal h2 { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.05; text-transform: uppercase; margin: 32px 0 8px; }
+.legal p { max-width: 62ch; margin: 0 0 10px; overflow-wrap: anywhere; }

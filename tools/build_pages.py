@@ -188,6 +188,7 @@ def footer():
       </div>
       <div class="foot-bottom">
         <p>© {date.today().year} Sans Gluten Festival · Votre email sert uniquement à vous prévenir de la date dans votre ville.</p>
+        <p class="foot-legal"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
         <div class="foot-grains" aria-hidden="true">{grains}</div>
       </div>
     </div>
@@ -223,7 +224,7 @@ def home():
         </div>
       </div>
 """
-    bands += """      <div class="city v-propose">
+    bands += f"""      <div class="city v-propose">
         <div class="wrap">
           <h2 class="city-name">Votre ville\u00a0?<span class="city-region">Elle n’est pas dans la liste\u00a0? Proposez-la, on regarde où aller ensuite.</span></h2>
           <span class="pill">À proposer</span>
@@ -308,6 +309,46 @@ def page_404():
 """ + footer()
 
 
+RESPONSABLE = "MGE"
+HEBERGEUR = "GitHub, Inc.<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
+MAILTO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+
+LEGAL = [
+    ("mentions-legales", "Mentions légales", "Qui édite et qui héberge le site du Sans Gluten Festival.", [
+        ("Qui édite ce site", f"<p>{RESPONSABLE}</p><p>Pour nous écrire : {MAILTO}</p>"),
+        ("Qui héberge ce site", f"<p>{HEBERGEUR}</p>"),
+        ("Vos données", '<p>Tout est expliqué sur la page <a href="/confidentialite/">Confidentialité</a>.</p>'),
+    ]),
+    ("confidentialite", "Confidentialité", "Ce que devient votre email quand vous vous inscrivez pour une ville.", [
+        ("En bref", "<p>Vous nous laissez votre email et votre ville. On s’en sert pour savoir où vous nous attendez et vous prévenir de la date, et pour rien d’autre. On ne vend et on ne prête votre adresse à personne.</p>"),
+        ("Qui est responsable", f"<p>{RESPONSABLE}. Pour nous écrire : {MAILTO}</p>"),
+        ("Ce qu’on garde", "<p>Votre email, la ville choisie ou proposée, la page du site et la date de l’inscription. L’email et la ville sont nécessaires : sans eux, on ne peut pas vous prévenir. Si vous nous écrivez, on garde votre message pour y répondre.</p>"),
+        ("Pourquoi on a le droit", "<p>Parce que vous l’avez demandé en vous inscrivant : c’est votre consentement. Vous pouvez le retirer quand vous voulez.</p>"),
+        ("Combien de temps", "<p>Jusqu’à ce que vous nous demandiez de l’effacer, et au plus tard 3 ans après votre inscription.</p>"),
+        ("Qui voit votre email", f"<p>L’équipe du Sans Gluten Festival, Web3Forms, qui nous transmet votre inscription, et Infomaniak, qui héberge notre boîte mail.</p>"),
+        ("Vos droits", f"<p>Vous pouvez demander à voir, corriger, récupérer ou effacer vos données, en limiter l’usage, ou retirer votre accord. Un mail à {MAILTO} suffit.</p>"),
+        ("Cookies", "<p>Ce site ne dépose aucun cookie de suivi et ne mesure pas votre visite.</p>"),
+        ("Services extérieurs", "<p>Les polices de caractères sont chargées depuis Google Fonts, qui reçoit à cette occasion votre adresse IP. Les liens vers Instagram et WhatsApp mènent à leurs sites, qui ont leurs propres règles.</p>"),
+        ("Une réclamation", '<p>Si notre réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener" target="_blank">CNIL</a>.</p>'),
+    ]),
+]
+
+
+def legal_page(slug, title, desc, sections):
+    path = f"/{slug}/"
+    ld = {"@context": "https://schema.org", "@graph": [ORG]}
+    blocks = "".join(f"<h2>{fr(t)}</h2>{fr(h)}" for t, h in sections)
+    return head(f"{title} · Sans Gluten Festival", desc, path, ld).replace(
+        '<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">') + ticker() + header(False) + f"""  <main>
+    <section class="wrap legal">
+      <p class="crumb"><a href="/">Accueil</a> › {title}</p>
+      <h1>{title}</h1>
+      {blocks}
+    </section>
+  </main>
+""" + footer()
+
+
 def sitemap():
     urls = ["/"] + [f"/{c[0]}/" for c in CITIES]
     items = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
@@ -325,7 +366,9 @@ if __name__ == "__main__":
     write("index.html", home())
     for c in CITIES:
         write(f"{c[0]}/index.html", city_page(c))
+    for slug, title, desc, sections in LEGAL:
+        write(f"{slug}/index.html", legal_page(slug, title, desc, sections))
     write("404.html", page_404())
     write("sitemap.xml", sitemap())
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print("ok :", 1 + len(CITIES), "pages + 404 + sitemap + robots")
+    print("ok :", 1 + len(CITIES), "pages + 2 pages légales + 404 + sitemap + robots")
