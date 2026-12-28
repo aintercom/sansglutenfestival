@@ -99,7 +99,7 @@ def head(title, desc, path, jsonld, og="/img/og-image.png", og_alt="Logo du Sans
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="/fonts/ZingRust-Base.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=creme5">
+  <link rel="stylesheet" href="/assets/site.css?v=creme6">
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -193,7 +193,7 @@ def footer():
       </div>
     </div>
   </footer>
-  <script src="/assets/site.js?v=5" defer></script>
+  <script src="/assets/site.js?v=6" defer></script>
 </body>
 </html>
 """
@@ -226,6 +226,46 @@ ORG = {
     "logo": SITE + "/img/logo-sgf-cacao.png", "email": EMAIL, "sameAs": [INSTAGRAM],
     "description": "Des petits rendez-vous sans gluten dans les grandes villes : food trucks, bar et ambiance conviviale.",
 }
+
+
+PHOTOS = [
+    ("tacos", "Trois tacos colorés dans une assiette rose"),
+    ("pizza", "Une main prend une part de pizza"),
+    ("terrasse", "Des tables vertes dans une ruelle au soleil"),
+    ("marche", "Un étal de fruits sur un marché"),
+]
+
+
+def hero():
+    """Haut de l'accueil : la phrase, une seule inscription pour toutes les villes, quatre photos d'illustration."""
+    villes = "".join(f'<option value="{c[1]}">' for c in CITIES)
+    from urllib.parse import quote
+    url = f"{SITE}/?de=ami"
+    text = f"Un petit rendez-vous sans gluten dans votre ville, ça vous dit ? Plus on est nombreux à s’inscrire, plus on a de chances de l’avoir : {url}"
+    photos = "".join(f'<img src="/img/photos/{n}.webp" width="720" height="720" alt="{a}">' for n, a in PHOTOS)
+    return f"""    <section class="hero wrap wide" aria-labelledby="hero">
+      <div class="hero-txt">
+        <h2 class="hero-t" id="hero">Un petit <span>rendez-vous</span> sans gluten, en ville.</h2>
+        <p class="hero-s">On vient, on mange, on discute. <span>Entrée libre.</span></p>
+        <form class="notify hero-f">
+          <label class="sr" for="hero-ville">Votre ville</label>
+          <input type="text" id="hero-ville" name="ville" list="villes" placeholder="Votre ville" autocomplete="address-level2" required>
+          <datalist id="villes">{villes}</datalist>
+          <label class="sr" for="hero-email">Votre email</label>
+          <input type="email" id="hero-email" name="email" placeholder="Votre email" autocomplete="email" required>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Prévenez-moi de la date</button>
+        </form>
+        <a class="share" hidden href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" data-url="{url}" data-text="{escape(text)}">{SHARE_ICON}Envoyer à un ami</a>
+        <p class="hero-date">Pas encore de date\u00a0: on vous écrit dès qu’elle est fixée dans votre ville.</p>
+        <p class="hero-pro">Vous cuisinez sans gluten\u00a0? <a href="/participer/">Devenez exposant</a></p>
+      </div>
+      <div class="hero-ph">
+        {photos}
+        <p>Photos d’illustration\u00a0: ce ne sont pas nos plats, et ils peuvent contenir du gluten.</p>
+      </div>
+    </section>
+"""
 
 
 def home():
@@ -263,7 +303,7 @@ def home():
 """
     sans = "".join(f'<li><b>{grain(GRAINS[i * 3])}{t}</b><span>{fr(d)}</span></li>' for i, (t, d) in enumerate(SANS))
     body = head(title, desc, "/", ld) + ticker() + header(True) + f"""  <main>
-    <p class="goal"><b>Quelle ville en premier\u00a0?</b> <span>Choisissez votre ville, laissez votre email\u00a0: vous aurez la date en premier.</span></p>
+{hero()}    <p class="goal"><b>Quelle ville en premier\u00a0?</b> <span>On commencera par celle qui aura le plus d’inscrits.</span></p>
     <section class="cities" aria-label="Les villes du Sans Gluten Festival">
 {bands}    </section>
     <section class="wrap about" aria-labelledby="concept">

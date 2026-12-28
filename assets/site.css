@@ -232,3 +232,29 @@ a { color: inherit; }
 .box-btn:hover { text-decoration: underline; }
 .boxes-note { margin: 16px 0 0; font-size: 15px; color: var(--muted); max-width: 62ch; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .boxes { grid-template-columns: 1fr; } .box-btn { margin-top: 6px; } }
+
+/* ---------- Haut de l'accueil ---------- */
+.hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: center; padding-top: 8px; padding-bottom: 56px; }
+.hero-t { font-family: var(--display); font-weight: 400; font-size: clamp(42px, 6vw, 78px); line-height: .96; text-transform: uppercase; margin: 0; text-wrap: balance; }
+.hero-t span, .hero-s span { white-space: nowrap; }
+.hero-s { font-size: 20px; line-height: 1.4; margin: 14px 0 20px; }
+.hero-f { --band-bg: var(--creme); --band-ink: var(--cacao); --field: #FFF8EC; width: min(440px, 100%); }
+.hero-f input, .hero-f button { flex: 1 1 100%; min-height: 50px; }
+.hero-f button { background: var(--tomate); color: #FFF; font-size: 17px; font-weight: 700; }
+.hero-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hero-ph img { width: 100%; height: auto; display: block; border-radius: 22px; }
+.hero-ph p { grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 22px; padding-top: 0; padding-bottom: 36px; }
+  .hero-t { font-size: 43px; } .hero-s { font-size: 18px; margin: 10px 0 16px; }
+  .hero-ph { gap: 10px; } .hero-ph img { border-radius: 18px; }
+}
+.hero-pro { margin: 14px 0 0; font-size: 15px; }
+.hero-pro a { font-weight: 700; }
+.hero .notify-done { max-width: 440px; }
+@media (max-width: 360px) { .city-name { font-size: 36px; } }
+.share[hidden] { display: none; }
+.hero .share { --band-bg: var(--creme); --band-ink: var(--cacao); margin-top: 14px; }
+.hero-date { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+.hero-date + .hero-pro { margin-top: 8px; }
+.notify-done ~ .hero-date { display: none; }
