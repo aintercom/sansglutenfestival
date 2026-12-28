@@ -39,11 +39,11 @@ CITIES = [
      "Le jet d’eau, le lac Léman, les ruelles de la vieille ville et, par temps clair, le Mont-Blanc en toile de fond. Imaginez un Sans Gluten Festival au bord du lac : food trucks, soleil et chocolat."),
 ]
 TICKER = ["Le rendez-vous sans gluten de votre ville", "Food trucks et bar", "Petit, familial, convivial",
-          "Sans chichi", "Sans file d’attente", "Sans lire les étiquettes"]
+          "Sans chichi", "Sans se prendre la tête", "Sans lire les étiquettes"]
 GRAINS = ["tomate", "abricot", "moutarde", "citron", "basilic", "lavande", "prune", "framboise", "guimauve"]
 SANS = [
     ("Sans chichi", "Pas de grande scène, pas de décor XXL. Des stands, des tables, des gens."),
-    ("Sans file d’attente", "Un rendez-vous à taille humaine : on vient, on mange, on discute avec ceux qui cuisinent."),
+    ("Sans se prendre la tête", "Un rendez-vous à taille humaine : on vient, on mange, on discute avec ceux qui cuisinent."),
     ("Sans lire les étiquettes", "Tout est sans gluten. Pour une fois, vous n’avez rien à demander."),
 ]
 
