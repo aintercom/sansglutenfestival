@@ -42,7 +42,7 @@ TICKER = ["Le rendez-vous sans gluten de votre ville", "Food trucks et bar", "Pe
           "Sans chichi", "Sans se prendre la tête", "Sans lire les étiquettes"]
 GRAINS = ["tomate", "abricot", "moutarde", "citron", "basilic", "lavande", "prune", "framboise", "guimauve"]
 SANS = [
-    ("Sans chichi", "Pas de grande scène, pas de décor XXL. Des stands, des tables, des gens."),
+    ("Sans chichi", "Des stands, des tables, des gens. On s’installe et on discute."),
     ("Sans se prendre la tête", "Un rendez-vous à taille humaine : on vient, on mange, on discute avec ceux qui cuisinent."),
     ("Sans lire les étiquettes", "Tout est sans gluten. Pour une fois, vous n’avez rien à demander."),
 ]
@@ -154,7 +154,7 @@ SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0
 
 def share(slug, name):
     url = f"{SITE}/{slug}/?de=ami"
-    text = f"Un petit festival sans gluten à {name}, ça vous dit ? Plus on est nombreux à s’inscrire, plus on a de chances de l’avoir : {url}"
+    text = f"Un petit rendez-vous sans gluten à {name}, ça vous dit ? Plus on est nombreux à s’inscrire, plus on a de chances de l’avoir : {url}"
     from urllib.parse import quote
     return (f'<a class="share" href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" '
             f'data-url="{url}" data-text="{escape(text)}">{SHARE_ICON}Prévenir un ami</a>')
@@ -245,7 +245,7 @@ def home():
     <section class="cities" aria-label="Les villes du Sans Gluten Festival">
 {bands}    </section>
     <section class="wrap about" aria-labelledby="concept">
-      <h2 id="concept">Ni salon, ni gros festival</h2>
+      <h2 id="concept">Un petit rendez-vous, en ville</h2>
       <p class="lede">Le Sans Gluten Festival, ce sont des petits rendez-vous sans gluten dans les grandes villes de France et à Genève. Quelques food trucks, un bar, des tables\u00a0: tout ce qui est servi est sans gluten. On vient en famille ou entre amis, cœliaque ou pas, pour manger une pizza, un burger ou un croissant sans poser de questions.</p>
       <ul class="sans">{sans}</ul>
       <p class="vers-bingo"><a href="/bingo/">« Un petit peu, ça passe\u00a0? » Faites le bingo du sans gluten</a></p>
@@ -258,7 +258,7 @@ def home():
 def city_page(c):
     slug, name, region, bg, ink, text = c
     title = f"Sans Gluten Festival {name} · Le rendez-vous sans gluten"
-    desc = (f"Un petit festival sans gluten à {name} : food trucks, bar et ambiance conviviale, "
+    desc = (f"Un petit rendez-vous sans gluten à {name} : food trucks, bar et ambiance conviviale, "
             f"tout sans gluten. Inscrivez-vous pour connaître la date en premier.")
     path = f"/{slug}/"
     ld = {"@context": "https://schema.org", "@graph": [ORG, {
@@ -319,7 +319,7 @@ def bingo_page():
       <div class="score">
         <p class="res" role="status"><b><span class="n">0</span>/9</b> <span class="mot">Cochez ce que vous avez déjà entendu.</span></p>
         <a class="share share-big" href="https://wa.me/?text={quote(text)}" target="_blank" rel="noopener" data-url="{url}" data-text="{escape(text)}">{SHARE_ICON}Envoyer mon score</a>
-        <p class="lead">On veut faire un petit festival sans gluten où personne ne vous dira ça. Quelle ville en premier\u00a0?</p>
+        <p class="lead">On veut faire un petit rendez-vous sans gluten où personne ne vous dira ça. Quelle ville en premier\u00a0?</p>
         <form class="notify">
           <label class="sr" for="bingo-ville">Votre ville</label>
           <input type="text" id="bingo-ville" name="ville" list="villes" placeholder="Votre ville" autocomplete="address-level2" required>
