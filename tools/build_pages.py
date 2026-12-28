@@ -245,7 +245,7 @@ def home():
     <section class="cities" aria-label="Les villes du Sans Gluten Festival">
 {bands}    </section>
     <section class="wrap about" aria-labelledby="concept">
-      <h2 id="concept">Un petit rendez-vous, en ville</h2>
+      <h2 id="concept">Un petit <span style="white-space:nowrap">rendez-vous,</span> en ville</h2>
       <p class="lede">Le Sans Gluten Festival, ce sont des petits rendez-vous sans gluten dans les grandes villes de France et à Genève. Quelques food trucks, un bar, des tables\u00a0: tout ce qui est servi est sans gluten. On vient en famille ou entre amis, cœliaque ou pas, pour manger une pizza, un burger ou un croissant sans poser de questions.</p>
       <ul class="sans">{sans}</ul>
       <p class="vers-bingo"><a href="/bingo/">« Un petit peu, ça passe\u00a0? » Faites le bingo du sans gluten</a></p>
