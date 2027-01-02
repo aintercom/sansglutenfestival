@@ -4,6 +4,13 @@
   src: url("/fonts/ZingRust-Base.woff2") format("woff2");
   font-display: swap;
 }
+/* Inter (licence OFL, fichier joint) : textes, graisses 400 à 800 */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
 /* Palette « Tomate, basilic & framboise » */
 :root {
   --creme: #F4ECDC;
@@ -69,7 +76,7 @@ a { color: inherit; }
 .city-name { grid-area: name; font-family: var(--display); font-weight: 400; font-size: clamp(40px, 8vw, 76px); line-height: 1; letter-spacing: .01em; margin: 0; }
 .city-name a { text-decoration: none; }
 .city-name a:hover .city-more { text-decoration: underline; }
-.city-region { display: block; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .04em; opacity: .85; margin-top: 8px; }
+.city-region { display: block; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 14px; letter-spacing: .04em; margin-top: 8px; }
 .city-more { font-weight: 700; white-space: nowrap; }
 .pill { grid-area: pill; justify-self: end; align-self: end; border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 16px; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
 .notify { grid-area: form; align-self: start; display: flex; flex-wrap: wrap; gap: 8px; width: 320px; position: relative; }
@@ -101,7 +108,7 @@ a { color: inherit; }
 .v-propose .city-name { font-size: clamp(40px, 7vw, 64px); }
 .v-propose .city-region { max-width: 30ch; line-height: 1.4; }
 .notify.propose { width: 440px; }
-.share { grid-area: share; justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: none; opacity: .9; }
+.share { grid-area: share; justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: none; }
 .share-big { background: var(--band-ink); color: var(--band-bg); border-radius: 999px; padding: 12px 22px; font-size: 16px; opacity: 1; }
 .share:hover { opacity: 1; text-decoration: underline; }
 .share svg { width: 16px; height: 16px; }
@@ -159,7 +166,7 @@ a { color: inherit; }
 .chips a:hover { background: var(--cacao); color: var(--creme); }
 .chips svg { width: 18px; height: 11px; }
 .crumb { font-size: 14px; margin: 0 0 18px; }
-.crumb a { text-decoration: none; opacity: .85; }
+.crumb a { text-decoration: none; }
 .crumb a:hover { text-decoration: underline; }
 
 /* ---------- Pied de page ---------- */

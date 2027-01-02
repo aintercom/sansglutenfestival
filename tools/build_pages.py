@@ -95,11 +95,9 @@ def head(title, desc, path, jsonld, og="/img/og-image.png", og_alt="Logo du Sans
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" href="/fonts/ZingRust-Base.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=creme6">
+  <link rel="preload" href="/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=creme7">
   <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -449,7 +447,7 @@ LEGAL = [
         ("Qui voit votre email", f"<p>L’équipe du Sans Gluten Festival, Web3Forms, qui nous transmet votre inscription, et Infomaniak, qui héberge notre boîte mail.</p>"),
         ("Vos droits", f"<p>Vous pouvez demander à voir, corriger, récupérer ou effacer vos données, en limiter l’usage, ou retirer votre accord. Un mail à {MAILTO} suffit.</p>"),
         ("Cookies", "<p>Ce site ne dépose aucun cookie de suivi et ne mesure pas votre visite.</p>"),
-        ("Services extérieurs", "<p>Les polices de caractères sont chargées depuis Google Fonts, qui reçoit à cette occasion votre adresse IP. Les liens vers Instagram et WhatsApp mènent à leurs sites, qui ont leurs propres règles.</p>"),
+        ("Services extérieurs", "<p>GitHub, qui héberge ce site, enregistre l’adresse IP des visiteurs pour des raisons de sécurité. Les polices de caractères sont sur notre site : rien n’est envoyé à Google. Les liens vers Instagram et WhatsApp mènent à leurs sites, qui ont leurs propres règles.</p>"),
         ("Une réclamation", '<p>Si notre réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener" target="_blank">CNIL</a>.</p>'),
     ]),
 ]
